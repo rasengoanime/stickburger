@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stick Burger Warrior</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadGame()">
+
+<div id="startScreen" class="screen active">
+    <div class="lobby-hud">💰 <span id="lobbyCoinText">0</span></div>
+    <h1 class="header-main">STICK BURGER WARRIOR</h1>
+    <div class="menu-wrap">
+        <button class="btn-water" onclick="showScreen('levelScreen')">🗺️ Levels Map</button>
+        <button class="btn-water" onclick="openShop()">🛒 Sword Shop</button>
+        <button class="btn-water" onclick="openSettings()">⚙️ Settings</button>
+        <button class="btn-water pink-water" onclick="window.open('https://rasengoanime.tiiny.site','_blank')">🌸 Anime Site</button>
+        
+        <div class="cheat-section">
+            <input type="text" id="cheatInput" placeholder="Secret Code...">
+            <button class="btn-buy" onclick="applyCheat()">Redeem</button>
+        </div>
+    </div>
+    <div class="credits">Credit to notfluxxy</div>
+</div>
+
+<div id="levelScreen" class="screen">
+    <div class="lobby-hud">💰 <span id="mapCoinText">0</span></div>
+    <h2 class="map-title">Deep Ocean Levels</h2>
+    <div id="levelGrid" class="level-grid"></div>
+    <button class="btn-water" onclick="showScreen('startScreen')">⬅ Back to Menu</button>
+    <div class="credits">Credit to notfluxxy</div>
+</div>
+
+<div id="gameScreen" class="screen">
+    <div class="hud">
+        <div class="hud-item">💰 <span id="gameCoinText">0</span></div>
+        <div class="hud-item">Level: <span id="levelText">1</span></div>
+        <button class="cool-pause" onclick="togglePause()">
+            <span id="pauseIcon">⏸</span>
+        </button>
+    </div>
+    <div class="level-progress-container"><div id="levelProgressBar" class="level-progress-fill"></div></div>
+    
+    <div class="arena">
+        <div class="fighter-box">
+            <div class="hp-container"><div id="playerHp" class="hp-fill blue-fill"></div></div>
+            <div class="stickman blue-stick" id="playerStickman"></div>
+            <span>Warrior (Blue)</span>
+        </div>
+        <div class="vs-text">VS</div>
+        <div class="fighter-box">
+            <div class="hp-container"><div id="enemyHp" class="hp-fill red-fill"></div></div>
+            <div id="enemyStickman" class="stickman"></div>
+            <span id="enemyLabel">Computer AI</span>
+        </div>
+    </div>
+    <button class="btn-water attack-btn" id="attackBtn" onclick="playerAttack()">🗡️ ATTACK</button>
+    <div class="credits">Credit to notfluxxy</div>
+</div>
+
+<div id="shopModal" class="modal hidden">
+    <div class="modal-content shop-horizontal">
+        <h2>⚔️ Sword Shop</h2>
+        <div id="swordList" class="horizontal-scroll-wrapper"></div>
+        <button class="btn-water" style="margin-top:20px;" onclick="closeModal('shopModal')">Exit</button>
+    </div>
+</div>
+
+<div id="statusModal" class="modal hidden">
+    <div class="modal-content status-card">
+        <h1 id="statusTitle">PASSED</h1>
+        <p id="statusDesc"></p>
+        <button class="btn-water" onclick="closeStatus()">Continue</button>
+    </div>
+</div>
+
+<div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Settings</h2>
+        <label>Brightness <input type="range" min="50" max="150" value="100" oninput="applySetting('brightness', this.value)"></label>
+        <label>BG Color <input type="color" value="#1e272e" onchange="applySetting('bgColor', this.value)"></label>
+        <button class="btn-water" onclick="closeModal('settingsModal')">Back</button>
+    </div>
+</div>
+
+<audio id="critSfx" src="https://assets.mixkit.co/sfx/preview/mixkit-explosion-hit-1704.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
